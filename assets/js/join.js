@@ -143,8 +143,45 @@
     return person;
   }
 
+  const kitLines = document.getElementById('kit-lines');
+
+  function kitItem(id) { return (options.extra_kit || []).find(item => item.id === id); }
+
+  function addKitLine() {
+    if (kitLines.children.length >= 20) return;
+    const line = document.createElement('div');
+    line.className = 'join-kit-line';
+    line.innerHTML = '<label>Item<select data-k="item"><option value="">Choose</option>' + options.extra_kit.map(item =>
+      '<option value="' + esc(item.id) + '">' + esc(item.name) + ' (' + rand(item.price_cents) + ')</option>').join('') + '</select></label>'
+      + '<label data-k-wrap hidden>Size or type<select data-k="option"></select></label>'
+      + '<label>Quantity<input data-k="quantity" type="number" min="1" max="10" value="1"></label>'
+      + '<button type="button" class="join-remove" data-kit-remove>Remove</button>';
+    kitLines.appendChild(line);
+  }
+
+  function refreshKitLine(line) {
+    const item = kitItem(line.querySelector('[data-k=item]').value);
+    const wrap = line.querySelector('[data-k-wrap]'), select = line.querySelector('[data-k=option]');
+    const choices = item ? item.options : [];
+    if (select.dataset.for !== (item ? item.id : '')) {
+      select.innerHTML = '<option value="">Choose</option>' + choices.map(o => '<option>' + esc(o) + '</option>').join('');
+      select.dataset.for = item ? item.id : '';
+    }
+    wrap.hidden = !choices.length;
+  }
+
+  function readExtras() {
+    return [...kitLines.children].map(line => {
+      const item = kitItem(line.querySelector('[data-k=item]').value);
+      const option = line.querySelector('[data-k=option]').value;
+      const quantity = Math.max(1, Math.min(10, parseInt(line.querySelector('[data-k=quantity]').value, 10) || 1));
+      return item && (!item.options.length || option) ? {item_id: item.id, option: option || undefined, quantity} : null;
+    }).filter(Boolean);
+  }
+
   function body() {
-    return {year: YEAR, people: [...people.children].map(readPerson), coupon_code: form.elements.coupon_code.value.trim() || undefined};
+    return {year: YEAR, people: [...people.children].map(readPerson), extras: readExtras(),
+      coupon_code: form.elements.coupon_code.value.trim() || undefined};
   }
 
   function ready(person) {
@@ -167,7 +204,10 @@
       if (current !== quoteVersion) return;
       quoteBox.innerHTML = result.people.map(p => '<div class="join-quote-person"><h3>' + esc(p.name) + '</h3><table class="join-quote">'
         + p.lines.map(l => '<tr><td>' + esc(l.label) + '</td><td>' + rand(l.amount_cents) + '</td></tr>').join('')
-        + '</table></div>').join('') + '<p class="join-total">Total <strong>' + rand(result.total_cents) + '</strong></p>';
+        + '</table></div>').join('')
+        + ((result.extras || []).length ? '<div class="join-quote-person"><h3>Extra club kit</h3><table class="join-quote">'
+          + result.extras.map(l => '<tr><td>' + esc(l.label) + '</td><td>' + rand(l.amount_cents) + '</td></tr>').join('') + '</table></div>' : '')
+        + '<p class="join-total">Total <strong>' + rand(result.total_cents) + '</strong></p>';
     } catch (error) {
       if (current === quoteVersion) quoteBox.innerHTML = '<p class="join-error">' + esc(error.message) + '</p>';
     }
@@ -221,7 +261,15 @@
     if (block) refresh(block);
     scheduleQuote();
   });
-  form.addEventListener('change', event => { const block = event.target.closest('.join-person'); if (block) refresh(block); });
+  form.addEventListener('change', event => {
+    const block = event.target.closest('.join-person'); if (block) refresh(block);
+    const line = event.target.closest('.join-kit-line'); if (line) { refreshKitLine(line); scheduleQuote(); }
+  });
+  kitLines.addEventListener('click', event => {
+    if (!event.target.matches('[data-kit-remove]')) return;
+    event.target.closest('.join-kit-line').remove(); scheduleQuote();
+  });
+  document.getElementById('add-kit').addEventListener('click', addKitLine);
   people.addEventListener('click', event => {
     if (!event.target.matches('[data-remove]')) return;
     event.target.closest('.join-person').remove(); renumber(); scheduleQuote();
@@ -265,6 +313,7 @@
       document.querySelector('#route-card-wrap input').disabled = true;
     }
     addPerson();
+    if ((options.extra_kit || []).length) document.getElementById('extra-kit').hidden = false;
     form.hidden = false;
     const renew = new URLSearchParams(location.search).get('renew');
     if (renew) await useRenewalLink(renew);

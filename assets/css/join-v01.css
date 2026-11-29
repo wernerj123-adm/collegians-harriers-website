@@ -36,3 +36,9 @@ label.join-choice{flex-direction:row;align-items:flex-start;gap:10px;font-weight
 .join-panel legend,.join-panel h2{font-size:clamp(1.35rem,2.2vw,1.75rem);font-weight:900;letter-spacing:-.01em}
 .join-quote-person h3{font-size:1.15rem}
 .join-renewal{margin-top:.6rem;padding:.7rem .9rem;border-left:4px solid #d71920;background:rgba(215,25,32,.06);border-radius:6px}
+.join-kit-line{display:flex;flex-wrap:wrap;gap:.6rem 1rem;align-items:flex-end;padding:.6rem 0;border-bottom:1px solid rgba(0,0,0,.08)}
+.join-kit-line label{display:flex;flex-direction:column;gap:.25rem;min-width:9rem;flex:1 1 9rem}
+.join-kit-line label:first-child{flex:2 1 16rem}
+.join-kit-line input[type=number]{max-width:6rem}
+.join-kit-line .join-remove{position:static;margin-left:auto}
+#add-kit{margin-top:.8rem}
