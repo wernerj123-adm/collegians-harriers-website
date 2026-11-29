@@ -152,7 +152,8 @@
     const line = document.createElement('div');
     line.className = 'join-kit-line';
     line.innerHTML = '<label>Item<select data-k="item"><option value="">Choose</option>' + options.extra_kit.map(item =>
-      '<option value="' + esc(item.id) + '">' + esc(item.name) + ' (' + rand(item.price_cents) + ')</option>').join('') + '</select></label>'
+      '<option value="' + esc(item.id) + '"' + (item.in_stock === false ? ' disabled' : '') + '>' + esc(item.name) + ' ('
+      + (item.in_stock === false ? 'out of stock' : rand(item.price_cents)) + ')</option>').join('') + '</select></label>'
       + '<label data-k-wrap hidden>Size or type<select data-k="option"></select></label>'
       + '<label>Quantity<input data-k="quantity" type="number" min="1" max="10" value="1"></label>'
       + '<button type="button" class="join-remove" data-kit-remove>Remove</button>';
@@ -175,7 +176,7 @@
       const item = kitItem(line.querySelector('[data-k=item]').value);
       const option = line.querySelector('[data-k=option]').value;
       const quantity = Math.max(1, Math.min(10, parseInt(line.querySelector('[data-k=quantity]').value, 10) || 1));
-      return item && (!item.options.length || option) ? {item_id: item.id, option: option || undefined, quantity} : null;
+      return item && item.in_stock !== false && (!item.options.length || option) ? {item_id: item.id, option: option || undefined, quantity} : null;
     }).filter(Boolean);
   }
 
@@ -313,7 +314,7 @@
       document.querySelector('#route-card-wrap input').disabled = true;
     }
     addPerson();
-    if ((options.extra_kit || []).length) document.getElementById('extra-kit').hidden = false;
+    if ((options.extra_kit || []).some(item => item.in_stock !== false)) document.getElementById('extra-kit').hidden = false;
     form.hidden = false;
     const renew = new URLSearchParams(location.search).get('renew');
     if (renew) await useRenewalLink(renew);
