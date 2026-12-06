@@ -2,6 +2,17 @@
     "updated": "2026-12-06",
     "results": [
         {
+            "title": "Collegians racing — week ending 2026-11-29",
+            "date": "2026-11-29",
+            "category": "road",
+            "season": 2026,
+            "page": "results/2026/2026-11-29-members-racing-50d267d425dfb8ca.html",
+            "file": "results/2026/2026-11-29-members-racing-50d267d425dfb8ca.html",
+            "format": "HTML",
+            "note": "10 results from 1 race",
+            "source": "members-racing"
+        },
+        {
             "title": "Herman's Delight Weekly Results",
             "date": "2026-11-17",
             "category": "time-trial",
@@ -10,6 +21,17 @@
             "file": "results/2026/2026-11-17-hermans-delight-9b08406df5dab2f7.html",
             "format": "HTML",
             "note": "12 finishers"
+        },
+        {
+            "title": "Collegians racing — week ending 2026-11-14",
+            "date": "2026-11-14",
+            "category": "road",
+            "season": 2026,
+            "page": "results/2026/2026-11-14-members-racing-d8ae1dc582bc8cdf.html",
+            "file": "results/2026/2026-11-14-members-racing-d8ae1dc582bc8cdf.html",
+            "format": "HTML",
+            "note": "2 results from 2 races",
+            "source": "members-racing"
         },
         {
             "title": "Herman's Delight Weekly Results",
