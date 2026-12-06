@@ -32,7 +32,16 @@
       const response = await fetch(box.dataset.api + '/public/status/' + encodeURIComponent(ref) + '?t=' + encodeURIComponent(token), {cache: 'no-store'});
       if (!response.ok) throw new Error('not found');
       const data = await response.json();
-      if (data.status === 'paid') { box.innerHTML = head + '<h2>Paid. Welcome to Collegians.</h2><p>Your membership is confirmed. Keep this reference.</p>'; return; }
+      if (data.status === 'paid') {
+        // New members complete and sign the Collegians Club application next.
+        const forms = (data.club_forms || []).filter(form => !form.done);
+        const formLinks = forms.length ? '<h3>One more step: the Collegians Club form</h3><p>New members also join the Collegians Club, our home club. Please complete and sign its application form'
+          + (forms.length > 1 ? ' for each new member' : '') + ' (a parent or guardian signs for a junior):</p><ul>'
+          + forms.map(form => '<li><a class="btn" href="club-form.html?ref=' + encodeURIComponent(ref) + '&p=' + form.position + '&t=' + encodeURIComponent(token) + '">Club form for ' + esc(form.name) + '</a></li>').join('')
+          + '</ul><p class="join-small">Keep this page\'s link if you want to finish later.</p>' : '';
+        box.innerHTML = head + '<h2>Paid. Welcome to Collegians.</h2><p>Your membership is confirmed. Keep this reference.</p>' + formLinks;
+        return;
+      }
       if (data.status === 'cancelled') { box.innerHTML = head + '<h2>This signup was cancelled.</h2><p>Sign up again on the <a class="text-link" href="join.html">join page</a>.</p>'; return; }
       const canPay = data.card_payments !== false && !data.committee_check;
       if (result === 'cancelled') { show(head + '<h2>You left the card payment.</h2><p>Your signup is saved but not paid.</p>' + (canPay ? payButton(data.total_cents) : '') + other(data.total_cents)); return; }

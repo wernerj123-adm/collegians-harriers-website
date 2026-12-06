@@ -42,3 +42,13 @@ label.join-choice{flex-direction:row;align-items:flex-start;gap:10px;font-weight
 .join-kit-line input[type=number]{max-width:6rem}
 .join-kit-line .join-remove{position:static;margin-left:auto}
 #add-kit{margin-top:.8rem}
+.join-disclaimer{border:1px solid var(--line);border-radius:12px;padding:10px 14px;margin:0 0 10px;background:#fbfaf7;font-size:.92rem}
+.join-disclaimer summary{font-weight:800;cursor:pointer}
+.join-disclaimer ol{margin:8px 0 4px;padding-left:20px}.join-disclaimer li{margin:4px 0}
+.club-form-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:12px 18px}
+.club-form-subs{display:flex;flex-wrap:wrap;gap:8px 16px;margin:6px 0}
+.club-form-subs label{display:flex;flex-direction:row!important;gap:6px;align-items:center;font-weight:500;margin:0}
+.sign-pad{display:block;width:100%;max-width:560px;height:170px;border:2px dashed #8a8580;border-radius:12px;background:#fffefa;touch-action:none;cursor:crosshair}
+.sign-row{display:flex;gap:10px;align-items:center;flex-wrap:wrap;margin:6px 0 14px}
+.club-form-readonly{background:#f4f1ea;border-radius:10px;padding:10px 14px;margin:0 0 14px}
+.club-form-readonly dt{font-weight:800;font-size:.8rem;color:#6b645c}.club-form-readonly dd{margin:0 0 6px}

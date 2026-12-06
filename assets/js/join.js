@@ -289,7 +289,7 @@
     button.disabled = true; button.textContent = 'Sending…';
     try {
       const data = Object.assign(body(), {payment_route: route, contact_email: form.elements.contact_email.value.trim(),
-        contact_phone: form.elements.contact_phone.value.trim() || undefined, consent: form.elements.consent.checked, website: form.elements.website.value});
+        contact_phone: form.elements.contact_phone.value.trim() || undefined, consent: form.elements.consent.checked, disclaimer: form.elements.disclaimer.checked, website: form.elements.website.value});
       const result = await api('/public/apply', data);
       if (result.redirect_url && result.redirect_url.startsWith('https://')) { window.location.assign(result.redirect_url); return; }
       showResult(result, route);
