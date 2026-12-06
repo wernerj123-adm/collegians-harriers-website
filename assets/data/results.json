@@ -1,5 +1,5 @@
 {
-    "updated": "2026-11-19",
+    "updated": "2026-12-06",
     "results": [
         {
             "title": "Herman's Delight Weekly Results",
@@ -20,6 +20,17 @@
             "file": "results/2026/2026-11-10-hermans-delight-d6991a266e30f5e6.html",
             "format": "HTML",
             "note": "33 finishers"
+        },
+        {
+            "title": "Collegians racing — week ending 2026-11-07",
+            "date": "2026-11-07",
+            "category": "road",
+            "season": 2026,
+            "page": "results/2026/2026-11-07-members-racing-64572b45de9de208.html",
+            "file": "results/2026/2026-11-07-members-racing-64572b45de9de208.html",
+            "format": "HTML",
+            "note": "54 results from 2 races",
+            "source": "members-racing"
         },
         {
             "title": "Herman's Delight Weekly Results",
