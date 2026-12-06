@@ -123,7 +123,7 @@ The website is a static site. Each page is an HTML file, styling is stored in CS
 
 | Service | Current address |
 |---|---|
-| 2026 membership form | <https://form.jotform.com/collegiansharriers/collegians-harriers-Member-2026> |
+| Membership signup (2027 onwards) | join.html (backed by the club portal); the 2026 Jotform form is no longer linked |
 | Facebook | <https://www.facebook.com/CollegiansHarriersPmb> |
 | Instagram | <https://www.instagram.com/collegiansharrierspmbrunning/> |
 | Strava | <https://www.strava.com/clubs/collegiansharriers> |
