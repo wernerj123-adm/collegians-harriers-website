@@ -73,7 +73,11 @@
             "file": "results/2026/2026-11-01-members-racing-55416ec38b5eaf8f.html",
             "format": "HTML",
             "note": "78 results from 2 races",
-            "source": "members-racing"
+            "source": "members-racing",
+            "categories": [
+                "road",
+                "trail"
+            ]
         },
         {
             "title": "Collegians racing — week ending 2026-10-25",
@@ -84,7 +88,11 @@
             "file": "results/2026/2026-10-25-members-racing-296eeddb8c318e11.html",
             "format": "HTML",
             "note": "5 results from 1 race",
-            "source": "members-racing"
+            "source": "members-racing",
+            "categories": [
+                "road",
+                "trail"
+            ]
         },
         {
             "title": "Herman's Delight Weekly Results",
