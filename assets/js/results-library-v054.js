@@ -13,6 +13,7 @@
     championship: 'Championship',
     'hosted-event': 'Hosted event'
   };
+  const categoriesOf = (record) => [...new Set([record.category, ...(Array.isArray(record.categories) ? record.categories : [])].filter(Boolean))];
   let records = [];
 
   const formatDate = (value) => {
@@ -35,7 +36,7 @@
     article.className = 'result-file';
     const category = document.createElement('div');
     category.className = 'result-file-category';
-    category.textContent = categoryLabels[record.category] || record.category;
+    category.textContent = categoriesOf(record).map((name) => categoryLabels[name] || name).join(' · ');
     const copy = document.createElement('div');
     const heading = document.createElement('h3');
     heading.textContent = record.title;
@@ -70,7 +71,7 @@
   };
 
   const render = (category = 'all') => {
-    const visible = category === 'all' ? records : records.filter((record) => record.category === category);
+    const visible = category === 'all' ? records : records.filter((record) => categoriesOf(record).includes(category));
     list.replaceChildren(...visible.map(createResult));
     if (!visible.length) setMessage('No approved result files are currently published in this category.', 'results-empty');
     filters.querySelectorAll('button').forEach((button) => {
@@ -79,7 +80,8 @@
   };
 
   const createFilters = () => {
-    const categories = [...new Set(records.map((record) => record.category))];
+    const found = new Set(records.flatMap(categoriesOf));
+    const categories = [...Object.keys(categoryLabels).filter((name) => found.has(name)), ...[...found].filter((name) => !(name in categoryLabels))];
     if (records.length < 2 || categories.length < 2) return;
     const options = ['all', ...categories];
     options.forEach((category) => {
