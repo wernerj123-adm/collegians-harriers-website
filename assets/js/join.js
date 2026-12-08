@@ -13,7 +13,7 @@
   let options = null, quoteTimer = null, quoteVersion = 0, sending = false;
 
   const esc = value => String(value ?? '').replace(/[&<>'"]/g, ch => ({'&': '&amp;', '<': '&lt;', '>': '&gt;', "'": '&#39;', '"': '&quot;'}[ch]));
-  const rand = cents => 'R' + (cents / 100).toLocaleString('en-ZA', {minimumFractionDigits: cents % 100 ? 2 : 0});
+  const rand = cents => (cents < 0 ? '−R' : 'R') + (Math.abs(cents) / 100).toLocaleString('en-ZA', {minimumFractionDigits: cents % 100 ? 2 : 0});
   const show = (id, visible) => { document.getElementById(id).hidden = !visible; };
 
   async function api(path, body) {
