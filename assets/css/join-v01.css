@@ -52,3 +52,12 @@ label.join-choice{flex-direction:row;align-items:flex-start;gap:10px;font-weight
 .sign-row{display:flex;gap:10px;align-items:center;flex-wrap:wrap;margin:6px 0 14px}
 .club-form-readonly{background:#f4f1ea;border-radius:10px;padding:10px 14px;margin:0 0 14px}
 .club-form-readonly dt{font-weight:800;font-size:.8rem;color:#6b645c}.club-form-readonly dd{margin:0 0 6px}
+
+.join-rate-note{display:block;color:var(--muted);font-size:.8rem;margin-top:2px}
+.join-rates{margin:0 0 14px}
+.join-rates summary{cursor:pointer;font-weight:600}
+.join-rates-scroll{overflow-x:auto;margin-top:8px}
+.join-rates-table th{text-align:left;font-size:.85rem;padding:6px 8px 6px 0;border-bottom:2px solid var(--line);vertical-align:bottom}
+.join-rates-table td{padding-right:8px}
+.join-rates-table td:not(:first-child),.join-rates-table th:not(:first-child){text-align:right}
+.join-rates-notes{margin:8px 0 0;padding-left:18px}
