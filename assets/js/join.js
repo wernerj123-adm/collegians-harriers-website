@@ -204,7 +204,7 @@
       const result = await api('/public/quote', data);
       if (current !== quoteVersion) return;
       quoteBox.innerHTML = result.people.map(p => '<div class="join-quote-person"><h3>' + esc(p.name) + '</h3><table class="join-quote">'
-        + p.lines.map(l => '<tr><td>' + esc(l.label) + '</td><td>' + rand(l.amount_cents) + '</td></tr>').join('')
+        + p.lines.map(l => '<tr><td>' + esc(l.label) + (l.note ? '<small class="join-rate-note">' + esc(l.note) + '</small>' : '') + '</td><td>' + rand(l.amount_cents) + '</td></tr>').join('')
         + '</table></div>').join('')
         + ((result.extras || []).length ? '<div class="join-quote-person"><h3>Extra club kit</h3><table class="join-quote">'
           + result.extras.map(l => '<tr><td>' + esc(l.label) + '</td><td>' + rand(l.amount_cents) + '</td></tr>').join('') + '</table></div>' : '')
@@ -313,12 +313,34 @@
       document.getElementById('route-card-wrap').hidden = true;
       document.querySelector('#route-card-wrap input').disabled = true;
     }
+    showRates();
     addPerson();
     if ((options.extra_kit || []).some(item => item.in_stock !== false)) document.getElementById('extra-kit').hidden = false;
     form.hidden = false;
     const renew = new URLSearchParams(location.search).get('renew');
     if (renew) await useRenewalLink(renew);
   })();
+
+  // The year's rates, so people can see how their amount is made up before they fill anything in.
+  function showRates() {
+    const box = document.getElementById('rates-table');
+    if (!box || !options.categories.length) return;
+    const months = options.new_member_months ?? 12;
+    const newLabel = months >= 12 ? 'New or returning (full year)'
+      : 'New or returning, joining in ' + esc(options.new_member_from || 'this month') + ' (' + months + ' of 12 months)';
+    const money = cents => cents == null ? '-' : rand(cents);
+    const sum = (...parts) => parts.reduce((total, part) => total + (part || 0), 0);
+    let html = '<div class="join-rates-scroll"><table class="join-quote join-rates-table"><thead><tr><th>Category</th><th>Harriers</th><th>Collegians Club</th><th>KZNA licence</th><th>Renewing (full year)</th><th>' + newLabel + '</th></tr></thead><tbody>'
+      + options.categories.map(c => '<tr><td>' + esc(c.name) + '</td><td>' + money(c.harriers_cents) + '</td><td>' + money(c.club_cents) + '</td><td>' + money(c.licence_cents)
+        + '</td><td><b>' + rand(sum(c.harriers_cents, c.club_cents, c.licence_cents)) + '</b></td><td><b>'
+        + rand(sum(c.new_harriers_cents ?? c.harriers_cents, c.new_club_cents ?? c.club_cents, c.licence_cents, c.card_cents)) + '</b></td></tr>').join('')
+      + '</tbody></table></div><ul class="join-small join-rates-notes">'
+      + '<li>Renewing members pay the full ' + YEAR + ' rate whenever they renew.</li>'
+      + '<li>New and returning members pay the Harriers and Collegians Club fees from the month they join to December, rounded to R5' + (months >= 12 ? ' (joining before or in January: the full year)' : '') + '. The KZNA licence is the same for the whole year.</li>'
+      + '<li>The new-member column includes the once-off Collegians Club card' + (options.categories.some(c => !c.card_cents) ? ' (juniors get no card)' : '') + '. Club kit, age tags and a replacement card are added only if you choose them.</li>'
+      + '<li>Members of another Collegians subsection (for example bowls) pay no Collegians Club fee once the committee confirms it.</li></ul>';
+    box.innerHTML = html;
+  }
 
   // A member's personal renewal link (?renew=...): their details come pre-filled and the signup is tied to their record.
   async function useRenewalLink(token) {
