@@ -225,16 +225,36 @@
     return '<p><button type="button" class="btn" data-pay-card>Pay by card now</button> <span class="join-small">on Yoco\'s secure card page</span></p><p class="join-error" data-pay-error hidden></p>';
   }
 
+  // Yoco's payment link page does not come back to the website, so it opens in a new tab and this tab goes to the
+  // status page, which updates once Yoco confirms the payment. The tab is opened at the click so browsers allow it.
+  function openPayTab() {
+    const tab = window.open('', '_blank');
+    if (tab) { try { tab.opener = null; tab.document.write('<p style="font-family:sans-serif;padding:24px">Opening Yoco\'s secure card page…</p>'); } catch (e) { /* ignore */ } }
+    return tab;
+  }
+
+  function goToCard(result, data, tab) {
+    if (data.payment_link && result.status_token) {
+      if (tab) tab.location.href = data.redirect_url;
+      location.assign('join-done.html?ref=' + encodeURIComponent(result.reference) + '&t=' + encodeURIComponent(result.status_token) + '&result=link' + (tab ? '' : '&open=1'));
+      return;
+    }
+    if (tab) tab.close();
+    location.href = data.redirect_url;
+  }
+
   async function payByCard(result, button) {
     const error = button.closest('#join-result, #done').querySelector('[data-pay-error]');
     button.disabled = true; button.textContent = 'Opening Yoco…'; error.hidden = true;
+    const tab = openPayTab();
     try {
       const response = await fetch(API + '/public/pay-card/' + encodeURIComponent(result.reference), {method: 'POST',
         headers: {'Content-Type': 'application/json'}, body: JSON.stringify({t: result.status_token || ''})});
       const data = await response.json().catch(() => ({}));
       if (!response.ok || !data.redirect_url) throw new Error(data.message || data.error || 'The card payment could not start. Try again, or pay by EFT.');
-      location.href = data.redirect_url;
+      goToCard(result, data, tab);
     } catch (e) {
+      if (tab) tab.close();
       error.textContent = e.message; error.hidden = false; button.disabled = false; button.textContent = 'Pay by card now';
     }
   }
@@ -285,15 +305,19 @@
     const problem = !form.checkValidity() ? 'Please fill in every field marked *.' : !route ? 'Choose how you will pay.' : null;
     if (problem) { form.reportValidity(); errorBox.textContent = problem; errorBox.hidden = false; return; }
     sending = true;
+    let payTab = null;
     const button = form.querySelector('.join-submit');
     button.disabled = true; button.textContent = 'Sending…';
     try {
       const data = Object.assign(body(), {payment_route: route, contact_email: form.elements.contact_email.value.trim(),
         contact_phone: form.elements.contact_phone.value.trim() || undefined, consent: form.elements.consent.checked, disclaimer: form.elements.disclaimer.checked, website: form.elements.website.value});
+      payTab = route === 'card' && options.card_payments ? openPayTab() : null;
       const result = await api('/public/apply', data);
-      if (result.redirect_url && result.redirect_url.startsWith('https://')) { window.location.assign(result.redirect_url); return; }
+      if (result.redirect_url && result.redirect_url.startsWith('https://')) { goToCard(result, result, payTab); return; }
+      if (payTab) payTab.close();
       showResult(result, route);
     } catch (error) {
+      if (payTab) payTab.close();
       errorBox.textContent = error.message; errorBox.hidden = false;
     } finally {
       sending = false; button.disabled = false; button.textContent = 'Sign up';
@@ -331,14 +355,16 @@
     const money = cents => cents == null ? '-' : rand(cents);
     const sum = (...parts) => parts.reduce((total, part) => total + (part || 0), 0);
     let html = '<div class="join-rates-scroll"><table class="join-quote join-rates-table"><thead><tr><th>Category</th><th>Harriers</th><th>Collegians Club</th><th>KZNA licence</th><th>Renewing (full year)</th><th>' + newLabel + '</th></tr></thead><tbody>'
-      + options.categories.map(c => '<tr><td>' + esc(c.name) + '</td><td>' + money(c.harriers_cents) + '</td><td>' + money(c.club_cents) + '</td><td>' + money(c.licence_cents)
+      + options.categories.map(c => '<tr><td>' + esc(c.name) + '</td><td>' + money(c.harriers_cents) + '</td><td>' + money(c.club_cents) + (c.club_by_age ? '*' : '') + '</td><td>' + money(c.licence_cents)
         + '</td><td><b>' + rand(sum(c.harriers_cents, c.club_cents, c.licence_cents)) + '</b></td><td><b>'
         + rand(sum(c.new_harriers_cents ?? c.harriers_cents, c.new_club_cents ?? c.club_cents, c.licence_cents, c.card_cents)) + '</b></td></tr>').join('')
       + '</tbody></table></div><ul class="join-small join-rates-notes">'
       + '<li>Renewing members pay the full ' + YEAR + ' rate whenever they renew.</li>'
       + '<li>New and returning members pay the Harriers and Collegians Club fees from the month they join to December, rounded to R5' + (months >= 12 ? ' (joining before or in January: the full year)' : '') + '. The KZNA licence is the same for the whole year.</li>'
       + '<li>The new-member column includes the once-off Collegians Club card' + (options.categories.some(c => !c.card_cents) ? ' (juniors get no card)' : '') + '. Club kit, age tags and a replacement card are added only if you choose them.</li>'
-      + '<li>Members of another Collegians subsection (for example bowls) pay no Collegians Club fee once the committee confirms it.</li></ul>';
+      + '<li>Members of another Collegians subsection (for example bowls) pay no Collegians Club fee once the committee confirms it.</li>'
+      + (options.categories.some(c => c.club_by_age) ? '<li>* Honorary Members pay no Harriers fee but pay the Collegians Club fee for their age group (the Senior amounts are shown). Honorary Life Members pay no club or Harriers fee.</li>' : '')
+      + '<li>The KZNA licence is optional: untick "I need a KZN Athletics licence" if you do not want one, for example an honorary member who no longer races.</li></ul>';
     box.innerHTML = html;
   }
 
