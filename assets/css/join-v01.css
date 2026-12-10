@@ -61,3 +61,5 @@ label.join-choice{flex-direction:row;align-items:flex-start;gap:10px;font-weight
 .join-rates-table td{padding-right:8px}
 .join-rates-table td:not(:first-child),.join-rates-table th:not(:first-child){text-align:right}
 .join-rates-notes{margin:8px 0 0;padding-left:18px}
+.join-ref-big{display:inline-block;margin:6px 0 10px;padding:12px 20px;border:3px solid var(--red,#d71920);border-radius:10px;font-size:2rem;font-weight:800;letter-spacing:.06em}
+.join-success-names{margin:4px 0 12px;padding-left:18px}
