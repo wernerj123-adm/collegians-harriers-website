@@ -363,7 +363,7 @@
       + '<li>New and returning members pay the Harriers and Collegians Club fees from the month they join to December, rounded to R5' + (months >= 12 ? ' (joining before or in January: the full year)' : '') + '. The KZNA licence is the same for the whole year.</li>'
       + '<li>The new-member column includes the once-off Collegians Club card' + (options.categories.some(c => !c.card_cents) ? ' (juniors get no card)' : '') + '. Club kit, age tags and a replacement card are added only if you choose them.</li>'
       + '<li>Members of another Collegians subsection (for example bowls) pay no Collegians Club fee once the committee confirms it.</li>'
-      + (options.categories.some(c => c.club_by_age) ? '<li>* Honorary Members pay no Harriers fee but pay the Collegians Club fee for their age group (the Senior amounts are shown). Honorary Life Members pay no club or Harriers fee.</li>' : '')
+      + '<li>Honorary members: choose the category for your age and type the code the committee gave you under "Club or discount code". Honorary Members pay no Harriers fee but pay the Collegians Club fee for their age; Honorary Life Members pay no club or Harriers fee.</li>'
       + '<li>The KZNA licence is optional: untick "I need a KZN Athletics licence" if you do not want one, for example an honorary member who no longer races.</li></ul>';
     box.innerHTML = html;
   }
