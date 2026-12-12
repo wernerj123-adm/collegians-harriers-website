@@ -10,7 +10,7 @@
   const ref = params.get('ref') || '', position = params.get('p') || '', token = params.get('t') || '';
   const esc = value => String(value ?? '').replace(/[&<>'"]/g, ch => ({'&': '&amp;', '<': '&lt;', '>': '&gt;', "'": '&#39;', '"': '&quot;'}[ch]));
   const failed = text => { box.innerHTML = '<h2>We could not open this form.</h2><p>' + esc(text) + ' Email collegians.harriers@outlook.com with your reference and we will send a new link.</p>'; form.hidden = true; };
-  const done = name => { box.innerHTML = '<span class="section-kicker">REFERENCE ' + esc(ref) + '</span><h2>Thank you. The club form' + (name ? ' for ' + esc(name) : '') + ' is signed.</h2><p>The proposer and seconder sign it at the club, and it goes to the Collegians Club with your membership. You do not need to do anything else.</p>'; form.hidden = true; };
+  const done = name => { box.innerHTML = '<span class="section-kicker">REFERENCE ' + esc(ref) + '</span><h2>Thank you. The club form' + (name ? ' for ' + esc(name) : '') + ' is signed.</h2><p>The proposer and then the seconder sign it, and it goes to the Collegians Club with your membership. You do not need to do anything else.</p>'; form.hidden = true; };
 
   // Signature pad: pen strokes as points between 0 and 1 across the box (y down).
   const canvas = document.getElementById('club-sign-pad');
