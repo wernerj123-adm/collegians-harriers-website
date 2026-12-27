@@ -37,7 +37,8 @@
                        "activity":  "Trail running",
                        "image":  "assets/img/gallery/2026/hogsback-trail-run-2026/2026-12-26-briefing-circle.jpg",
                        "alt":  "Runners standing in a circle in the car park for the briefing",
-                       "caption":  "Everyone gathers for the briefing at Cascades."
+                       "caption":  "Everyone gathers for the briefing at Cascades.",
+                       "order":  5
                    },
                    {
                        "title":  "Off we go",
@@ -170,7 +171,8 @@
                        "activity":  "Trail running",
                        "image":  "assets/img/gallery/2026/hogsback-trail-run-2026/2026-12-26-before-sunrise.jpg",
                        "alt":  "A few runners in a dark car park just before sunrise",
-                       "caption":  "In the car park before sunrise."
+                       "caption":  "In the car park before sunrise.",
+                       "order":  3
                    },
                    {
                        "title":  "Ducking under",
@@ -182,8 +184,7 @@
                        "activity":  "Trail running",
                        "image":  "assets/img/gallery/2026/hogsback-trail-run-2026/2026-12-26-under-the-tree.jpg",
                        "alt":  "A runner ducking under a fallen tree across the trail",
-                       "caption":  "Under the fallen tree.",
-                       "order":  3
+                       "caption":  "Under the fallen tree."
                    },
                    {
                        "title":  "Up through the trees",
