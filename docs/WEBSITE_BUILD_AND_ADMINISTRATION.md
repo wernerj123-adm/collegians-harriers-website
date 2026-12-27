@@ -63,6 +63,7 @@ The website is a static site. Each page is an HTML file, styling is stored in CS
 | uMngeni-uThukela Water Marathon | `umngeni-uthukela-water-marathon.html` | Official 2026 information, flyer, routes, course records and historical results |
 | Duke of York | `duke-of-york.html` | 16 km race history, historical route and result archive |
 | Hogsback Trail Run | `hogsback.html` | Boxing Day trail tradition, photo history and participation archive |
+| All Hogsback results | `hogsback-results.html` | Every runner since 1997, filtered by runner or year, from `assets/data/hogsback-runners.json` |
 | Bill Butler Social Run | `bill-butler.html` | Prediction-run format and historical results |
 | Club History | `history.html` | Preserved club and event-history documents |
 | Page not found | `404.html` | Branded recovery page for old, moved or mistyped links |
