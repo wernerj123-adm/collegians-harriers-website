@@ -153,7 +153,8 @@
       photos = Array.isArray(data.photos)
         ? data.photos
           .filter((photo) => photo && photo.title && photo.date && photo.year && photo.activity && photo.image && photo.alt && photo.caption)
-          .sort((a, b) => b.date.localeCompare(a.date) || a.title.localeCompare(b.title))
+          // Photos with an "order" number come first in their album; the rest follow by date and title.
+          .sort((a, b) => (a.order || Infinity) - (b.order || Infinity) || b.date.localeCompare(a.date) || a.title.localeCompare(b.title))
         : [];
       buildAlbums();
       total.textContent = photos.length;
