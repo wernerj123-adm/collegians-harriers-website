@@ -1,7 +1,18 @@
 {
-  "updated": "2026-09-28",
+  "updated": "2026-12-27",
   "sourcePolicy": "Approved result PDFs only; drafts, templates, witness sheets, signed forms and administrative documents excluded.",
   "results": [
+    {
+      "title": "Hogsback Trail Run - 2026",
+      "date": "2026-12-26",
+      "season": 2026,
+      "category": "hosted-event",
+      "file": "assets/results/archive/2026/hosted-event/2026-hogsback-trail-run-results.pdf",
+      "format": "PDF",
+      "page": "results/archive/2026/2026-hogsback-trail-run-results.html",
+      "htmlFormat": "HTML",
+      "pageStyle": "archive-transcript"
+    },
     {
       "title": "Herman's Delight Weekly Results - 18 August 2026",
       "date": "2026-08-18",
