@@ -11,7 +11,8 @@
                        "activity":  "Trail running",
                        "image":  "assets/img/gallery/2026/hogsback-trail-run-2026/2026-12-26-group.jpg",
                        "alt":  "A large group of runners in a car park around a colourful Hogsback Harriers flag",
-                       "caption":  "The Boxing Day group photo with the Hogsback Harriers flag."
+                       "caption":  "The Boxing Day group photo with the Hogsback Harriers flag.",
+                       "order":  1
                    },
                    {
                        "title":  "Finding the way",
@@ -23,7 +24,8 @@
                        "activity":  "Trail running",
                        "image":  "assets/img/gallery/2026/hogsback-trail-run-2026/2026-12-26-briefing.jpg",
                        "alt":  "A runner in a yellow shirt points out the route while others listen",
-                       "caption":  "Pointing out the route before the start."
+                       "caption":  "Pointing out the route before the start.",
+                       "order":  4
                    },
                    {
                        "title":  "Pre-run briefing",
@@ -119,7 +121,8 @@
                        "activity":  "Trail running",
                        "image":  "assets/img/gallery/2026/hogsback-trail-run-2026/2026-12-24-clearing.jpg",
                        "alt":  "A person with a backpack walking past fallen trees in thick undergrowth",
-                       "caption":  "Clearing the course on 24 December, before the run."
+                       "caption":  "Clearing the course on 24 December, before the run.",
+                       "order":  2
                    },
                    {
                        "title":  "Smiles at the finish",
@@ -179,7 +182,8 @@
                        "activity":  "Trail running",
                        "image":  "assets/img/gallery/2026/hogsback-trail-run-2026/2026-12-26-under-the-tree.jpg",
                        "alt":  "A runner ducking under a fallen tree across the trail",
-                       "caption":  "Under the fallen tree."
+                       "caption":  "Under the fallen tree.",
+                       "order":  3
                    },
                    {
                        "title":  "Up through the trees",
