@@ -50,7 +50,8 @@
                        "activity":  "Trail running",
                        "image":  "assets/img/gallery/2026/hogsback-trail-run-2026/2026-12-26-road.jpg",
                        "alt":  "Runners heading up a quiet road at sunrise",
-                       "caption":  "Heading out in the early light."
+                       "caption":  "Heading out in the early light.",
+                       "order":  7
                    },
                    {
                        "title":  "Sunrise in the forest",
@@ -62,7 +63,8 @@
                        "activity":  "Trail running",
                        "image":  "assets/img/gallery/2026/hogsback-trail-run-2026/2026-12-26-sunrise.jpg",
                        "alt":  "Low sun shining through tall trees in the forest",
-                       "caption":  "First sun through the trees."
+                       "caption":  "First sun through the trees.",
+                       "order":  8
                    },
                    {
                        "title":  "Into the trees",
@@ -74,7 +76,8 @@
                        "activity":  "Trail running",
                        "image":  "assets/img/gallery/2026/hogsback-trail-run-2026/2026-12-26-single-file.jpg",
                        "alt":  "Runners in single file on a leafy forest path",
-                       "caption":  "Single file through the forest."
+                       "caption":  "Single file through the forest.",
+                       "order":  9
                    },
                    {
                        "title":  "On the trail",
@@ -86,7 +89,8 @@
                        "activity":  "Trail running",
                        "image":  "assets/img/gallery/2026/hogsback-trail-run-2026/2026-12-26-climb.jpg",
                        "alt":  "A group of runners seen from behind on a forest trail",
-                       "caption":  "Working up the trail together."
+                       "caption":  "Working up the trail together.",
+                       "order":  10
                    },
                    {
                        "title":  "Fallen tree ahead",
@@ -98,7 +102,8 @@
                        "activity":  "Trail running",
                        "image":  "assets/img/gallery/2026/hogsback-trail-run-2026/2026-12-26-fallen-tree.jpg",
                        "alt":  "Three runners approaching a fallen tree across the trail",
-                       "caption":  "A fallen tree across the path."
+                       "caption":  "A fallen tree across the path.",
+                       "order":  11
                    },
                    {
                        "title":  "Over the log",
@@ -110,7 +115,8 @@
                        "activity":  "Trail running",
                        "image":  "assets/img/gallery/2026/hogsback-trail-run-2026/2026-12-26-over-the-log.jpg",
                        "alt":  "Three runners at a large fallen log on the trail",
-                       "caption":  "Up and over."
+                       "caption":  "Up and over.",
+                       "order":  13
                    },
                    {
                        "title":  "Before: clearing the course",
@@ -135,7 +141,8 @@
                        "activity":  "Trail running",
                        "image":  "assets/img/gallery/2026/hogsback-trail-run-2026/2026-12-26-friends.jpg",
                        "alt":  "Two smiling runners arm in arm in the car park",
-                       "caption":  "Two happy runners after the run."
+                       "caption":  "Two happy runners after the run.",
+                       "order":  16
                    },
                    {
                        "title":  "Club colours",
@@ -147,7 +154,8 @@
                        "activity":  "Trail running",
                        "image":  "assets/img/gallery/2026/hogsback-trail-run-2026/2026-12-26-club-colours.jpg",
                        "alt":  "A smiling runner in a Collegians Harriers vest and black jacket",
-                       "caption":  "Collegians colours after the run."
+                       "caption":  "Collegians colours after the run.",
+                       "order":  15
                    },
                    {
                        "title":  "Together at the finish",
@@ -159,7 +167,8 @@
                        "activity":  "Trail running",
                        "image":  "assets/img/gallery/2026/hogsback-trail-run-2026/2026-12-26-together.jpg",
                        "alt":  "Two smiling runners standing together under a tree",
-                       "caption":  "Two runners together after the run."
+                       "caption":  "Two runners together after the run.",
+                       "order":  17
                    },
                    {
                        "title":  "Early arrivals",
@@ -184,7 +193,8 @@
                        "activity":  "Trail running",
                        "image":  "assets/img/gallery/2026/hogsback-trail-run-2026/2026-12-26-under-the-tree.jpg",
                        "alt":  "A runner ducking under a fallen tree across the trail",
-                       "caption":  "Under the fallen tree."
+                       "caption":  "Under the fallen tree.",
+                       "order":  12
                    },
                    {
                        "title":  "Up through the trees",
@@ -196,7 +206,8 @@
                        "activity":  "Trail running",
                        "image":  "assets/img/gallery/2026/hogsback-trail-run-2026/2026-12-26-uphill.jpg",
                        "alt":  "A runner in yellow climbing a leafy path between tall trees",
-                       "caption":  "Climbing through the forest."
+                       "caption":  "Climbing through the forest.",
+                       "order":  14
                    },
                    {
                        "title":  "Listening in",
@@ -208,7 +219,8 @@
                        "activity":  "Trail running",
                        "image":  "assets/img/gallery/2026/hogsback-trail-run-2026/2026-12-26-listening.jpg",
                        "alt":  "Runners standing with folded arms during the briefing",
-                       "caption":  "Runners listening to the briefing."
+                       "caption":  "Runners listening to the briefing.",
+                       "order":  6
                    },
                    {
                        "title":  "One club, many runners",
