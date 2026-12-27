@@ -24,6 +24,7 @@
 .hb-detail a{color:var(--red-dark);font-weight:800}
 .hb-years{display:flex;flex-wrap:wrap;justify-content:center;gap:8px}
 .hb-years button{min-height:40px;padding:6px 14px;font:inherit;font-weight:700;background:var(--cream);border:1px solid var(--line);border-radius:999px;cursor:pointer}
+.hb-detail .hb-laps{margin:14px 0 0;font-weight:700}
 .hb-years button:hover{color:var(--white);background:var(--red)}
 .hb-table{width:100%;border-collapse:collapse;background:var(--white);border:1px solid var(--line)}
 .hb-table caption{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
