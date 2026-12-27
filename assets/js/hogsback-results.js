@@ -77,6 +77,9 @@
       list.append(button);
     });
     detail.append(list);
+    Object.entries(runner.laps || {}).forEach(([index, laps]) => {
+      detail.append(element('p', `Ran ${laps} laps in ${years[index].label}.`, 'hb-laps'));
+    });
   };
 
   const showYear = (index) => {
@@ -129,9 +132,11 @@
     table.hidden = !visible.length;
     find('empty').hidden = Boolean(visible.length);
 
+    const lapsIn = (runner) => (runner.laps && runner.laps[year]) || 0;
+    const lapsKnown = year !== null && runners.some(lapsIn);
     const columns = year === null
       ? ['Runner', 'Runs', 'Years']
-      : ['Runner', `Run number in ${years[year].label}`, 'Runs to date'];
+      : ['Runner', `Run number in ${years[year].label}`, 'Runs to date', ...(lapsKnown ? ['More than one lap'] : [])];
     head.replaceChildren(...columns.map((text) => {
       const cell = element('th', text);
       cell.scope = 'col';
@@ -147,6 +152,7 @@
       } else {
         const number = runner.years.indexOf(year) + 1;
         row.append(element('td', number === 1 ? '1st (first Hogsback)' : ordinal(number)), element('td', runner.years.length));
+        if (lapsKnown) row.append(element('td', lapsIn(runner) ? `${lapsIn(runner)} laps` : ''));
       }
       return row;
     }));
