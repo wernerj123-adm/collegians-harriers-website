@@ -1,0 +1,43 @@
+/* All-years Hogsback results: tiles, turnout chart, filters and table. */
+.hb-tiles{display:grid;grid-template-columns:repeat(4,1fr);gap:16px;margin:0 0 40px}
+.hb-tiles article{display:flex;flex-direction:column;justify-content:space-between;gap:10px;padding:22px 16px;text-align:center;background:var(--white);border:1px solid var(--line);border-radius:var(--radius)}
+.hb-tiles small{color:var(--muted);font-weight:700}
+.hb-tiles strong{font-size:2.4rem;line-height:1;color:var(--red)}
+.hb-heading{text-align:center;margin:0 0 6px}
+.hb-hint{text-align:center;color:var(--muted);margin:0 0 18px}
+.hb-chart{display:flex;align-items:flex-end;gap:4px;overflow-x:auto;padding:16px 12px 10px;margin:0 0 32px;background:var(--white);border:1px solid var(--line);border-radius:var(--radius)}
+.hb-chart button{flex:1 0 34px;display:flex;flex-direction:column;align-items:center;justify-content:flex-end;gap:5px;min-height:150px;padding:4px 0;border:0;border-radius:8px;background:none;color:inherit;font:inherit;cursor:pointer}
+.hb-chart b{font-size:.75rem}
+.hb-chart i{display:block;width:70%;background:#8d8a83;border-radius:4px 4px 0 0}
+.hb-chart span{font-size:.68rem;color:var(--muted);height:4.2em;writing-mode:vertical-rl;text-align:center}
+.hb-chart button:hover i,.hb-chart button[aria-pressed=true] i{background:var(--red)}
+.hb-chart button[aria-pressed=true]{background:var(--cream)}
+.hb-chart button[aria-pressed=true] span{color:var(--red-dark);font-weight:800}
+.hb-tools{display:grid;grid-template-columns:2fr 1.4fr 1fr;gap:16px;margin:0 0 18px}
+.hb-tools label{display:block;margin:0 0 6px;font-weight:800;text-align:center}
+.hb-tools input,.hb-tools select{box-sizing:border-box;width:100%;min-height:48px;padding:10px 14px;font:inherit;text-align:center;text-align-last:center;background:var(--white);border:1px solid var(--line);border-radius:10px}
+.hb-status{display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:8px 18px;min-height:44px;margin:0 0 16px;font-weight:700}
+.hb-status button{padding:9px 18px;font:inherit;color:var(--white);background:var(--black);border:0;border-radius:999px;cursor:pointer}
+.hb-detail{margin:0 0 24px;padding:24px;text-align:center;background:var(--white);border:1px solid var(--line);border-top:4px solid var(--red);border-radius:var(--radius)}
+.hb-detail h3{margin:0 0 8px;font-size:1.6rem}
+.hb-detail p{margin:0 0 14px}
+.hb-detail a{color:var(--red-dark);font-weight:800}
+.hb-years{display:flex;flex-wrap:wrap;justify-content:center;gap:8px}
+.hb-years button{min-height:40px;padding:6px 14px;font:inherit;font-weight:700;background:var(--cream);border:1px solid var(--line);border-radius:999px;cursor:pointer}
+.hb-years button:hover{color:var(--white);background:var(--red)}
+.hb-table{width:100%;border-collapse:collapse;background:var(--white);border:1px solid var(--line)}
+.hb-table caption{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+.hb-table th{padding:14px 12px;color:var(--white);background:var(--black);text-align:center}
+.hb-table td{padding:8px 12px;text-align:center;border-top:1px solid var(--line);overflow-wrap:anywhere}
+.hb-table tbody tr:nth-child(even){background:#faf8f4}
+.hb-name{min-height:36px;padding:4px 6px;font:inherit;font-weight:700;color:inherit;background:none;border:0;text-decoration:underline;text-decoration-color:var(--red);text-underline-offset:4px;cursor:pointer}
+.hb-name:hover{color:var(--red-dark)}
+.hb-empty{text-align:center}
+.hb-about{margin:32px 0 0;color:var(--muted)}
+.hb-actions{display:flex;flex-wrap:wrap;gap:12px;margin:24px 0 0}
+[data-hogsback-results] [hidden]{display:none!important}
+@media (max-width:760px){
+.hb-tiles{grid-template-columns:repeat(2,1fr)}
+.hb-tools{grid-template-columns:1fr}
+.hb-table th,.hb-table td{padding:8px 6px;font-size:.9rem}
+}
