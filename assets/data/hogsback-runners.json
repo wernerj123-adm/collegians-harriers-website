@@ -28,7 +28,7 @@
     {"label": "2022/23", "runners": 23, "note": "run on 8 January 2023", "page": "results/archive/2022/2022-hogsback-trail-run-results.html"},
     {"label": "2023/24", "runners": 37, "note": "run on 6 January 2024", "page": "results/archive/2024/2024-hogsback-trail-run-results.html"},
     {"label": "2024", "runners": 42},
-    {"label": "2025", "runners": 49},
+    {"label": "2025", "runners": 49, "page": "results/archive/2025/2025-hogsback-trail-run-results.html"},
     {"label": "2026", "runners": 43, "page": "results/archive/2026/2026-hogsback-trail-run-results.html"}
   ],
   "runners": [
